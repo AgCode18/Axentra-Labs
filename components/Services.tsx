@@ -52,6 +52,8 @@ const services = [
 const marqueeItems = [
   "WEB DEVELOPMENT",
   "✦",
+  "APP DEVELOPMENT",
+  "✦",
   "GRAPHIC DESIGN",
   "✦",
   "MVP DEVELOPMENT",
