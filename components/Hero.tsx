@@ -123,10 +123,10 @@ export function Hero() {
             "
           >
             <span className="block">
-              We Build Websites &amp; Software
+              We Build, Market & Grow Your Business Online.
             </span>
 
-            <span
+            {/* <span
               className="
                 block
                 max-w-full
@@ -135,7 +135,7 @@ export function Hero() {
               "
             >
               That Grow Your Business
-            </span>
+            </span> */}
           </h1>
 
           {/* DESCRIPTION */}
@@ -153,9 +153,7 @@ export function Hero() {
               [animation-delay:180ms]
             "
           >
-            Axentra Labs helps startups and growing businesses turn ideas
-            and business problems into modern websites, web applications,
-            e-commerce platforms, and custom software.
+            From high-converting websites and custom software to Instagram marketing and paid advertising, Axentra Labs helps businesses grow in the digital world
           </p>
 
           {/* BUTTONS */}
