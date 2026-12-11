@@ -29,7 +29,7 @@ const services = [
                 <rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.6" />
                 <rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.6" />
             </svg>
-        ),
+        ), 
         title: "Web Applications",
         description:
             "Fast, scalable dashboards, portals, and internal tools your team will actually use.",
