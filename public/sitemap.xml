@@ -1,16 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://axentralabs.in/</loc></url>
-  <url><loc>https://axentralabs.in/about</loc></url>
-  <url><loc>https://axentralabs.in/services</loc></url>
-  <url><loc>https://axentralabs.in/whatwedo</loc></url>
-  <url><loc>https://axentralabs.in/erp</loc></url>
-  <url><loc>https://axentralabs.in/fintech</loc></url>
-  <url><loc>https://axentralabs.in/lms</loc></url>
-  <url><loc>https://axentralabs.in/ticket</loc></url>
-  <url><loc>https://axentralabs.in/pricing</loc></url>
-  <url><loc>https://axentralabs.in/careers</loc></url>
-  <url><loc>https://axentralabs.in/blog</loc></url>
-  <url><loc>https://axentralabs.in/contact</loc></url>
+  <url><loc>https://axentralabs.in/#home</loc></url>
+  <url><loc>https://axentralabs.in/#about</loc></url>
+  <url><loc>https://axentralabs.in/#services</loc></url>
+  <url><loc>https://axentralabs.in/#pricing</loc></url>
+  <url><loc>https://axentralabs.in/#work</loc></url>  
+  <url><loc>https://axentralabs.in/#contact</loc></url>
 </urlset>
 
