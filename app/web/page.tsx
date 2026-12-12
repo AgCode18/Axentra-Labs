@@ -28,7 +28,7 @@ const services = [
                 <rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.6" />
                 <rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.6" />
                 <rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.6" />
-            </svg>
+            </svg> 
         ), 
         title: "Web Applications",
         description:
@@ -70,7 +70,7 @@ const process = [
         duration: "Day 1",
         detail: "Google Meet · 30 min · No sales pitch",
     },
-    {
+    { 
         number: "02",
         title: "Design Preview",
         description:
@@ -108,7 +108,7 @@ const reasons = [
         description:
             "Modern stack means speed, maintainability, SEO foundations, and room to scale.",
         icon: "⚙️",
-    },
+    }, 
     {
         title: "Direct line to the builders",
         description:
