@@ -49,7 +49,7 @@ export default function About() {
         },
       });
 
-      // Description reveal
+      // Description 
       gsap.from(".about-description", {
         y: 60,
         opacity: 0,
@@ -62,7 +62,7 @@ export default function About() {
         },
       });
 
-      // Stats reveal
+      // Stats 
       gsap.from(".stat-item", {
         y: 60,
         opacity: 0,
@@ -76,7 +76,7 @@ export default function About() {
         },
       });
 
-      // Counter animation
+      // Counter 
       gsap.utils
         .toArray<HTMLElement>(".stat-number")
         .forEach((element) => {
