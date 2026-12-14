@@ -20,6 +20,7 @@ export default function Home() {
 
   return (
     <main>
+      {/*Navbar tag */}
       <Navbar onContactClick={() => setIsContactOpen(true)} />
       <Hero />
       <TechMarquee />
