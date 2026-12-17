@@ -43,8 +43,10 @@ const services = [
   {
     // number: "05",
     title: "Digital Marketing",
+    // description:
+    //   "Creative campaigns and digital strategies designed to increase visibility, leads and conversions.",
     description:
-      "Creative campaigns and digital strategies designed to increase visibility, leads and conversions.",
+      "Creative campaigns and digital strategies designed to strengthen brand visibility and online presence.",
     tags: ["Social Media", "Ads", "Growth"],
   },
 ];

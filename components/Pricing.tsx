@@ -18,7 +18,8 @@ const PLANS = [
     name: "Landing Page",
     desc: "A single high-converting page, designed and built fast.",
     price: "₹5,999",
-    period: "Domain + Hosting",
+    // period: "Domain + Hosting",
+    period: " ",
     features: [
       "Live in 5 days",
       "Custom UI, no templates",
