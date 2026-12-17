@@ -19,7 +19,7 @@ const PLANS = [
     desc: "A single high-converting page, designed and built fast.",
     price: "₹5,999",
     // period: "Domain + Hosting",
-    period: " ",
+    period: " ", // fixed the razorpay error
     features: [
       "Live in 5 days",
       "Custom UI, no templates",
