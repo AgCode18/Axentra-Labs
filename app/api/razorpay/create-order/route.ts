@@ -1,11 +1,9 @@
-import { NextResponse } from "next/server";
-import Razorpay from "razorpay";
-import crypto from "crypto";
 
-const razorpay = new Razorpay({
-  key_id: process.env.RAZORPAY_KEY_ID!,
-  key_secret: process.env.RAZORPAY_KEY_SECRET!,
-});
+import { NextResponse } from "next/server";
+import crypto from "crypto";
+import Razorpay from "razorpay";
+
+export const runtime = "nodejs";
 
 // Server-side pricing (amount in INR)
 const PLANS = {
@@ -22,20 +20,40 @@ const PLANS = {
 export async function POST(request: Request) {
   try {
     // Check Razorpay configuration
-    if (!process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET) {
+    const key_id = process.env.RAZORPAY_KEY_ID;
+    const key_secret = process.env.RAZORPAY_KEY_SECRET;
+
+    if (!key_id || !key_secret) {
+      console.error("Razorpay environment variables are missing");
+
       return NextResponse.json(
-        { success: false, message: "Razorpay configuration missing" },
+        {
+          success: false,
+          message: "Razorpay configuration missing",
+        },
         { status: 500 },
       );
     }
+
+    // Initialize Razorpay only when API is called
+    const razorpay = new Razorpay({
+      key_id,
+      key_secret,
+    });
 
     const body = await request.json();
     const { plan } = body;
 
     // Validate selected plan
-    if (!plan || !Object.hasOwn(PLANS, plan)) {
+    if (
+      !plan ||
+      !Object.hasOwn(PLANS, plan)
+    ) {
       return NextResponse.json(
-        { success: false, message: "Invalid pricing plan" },
+        {
+          success: false,
+          message: "Invalid pricing plan",
+        },
         { status: 400 },
       );
     }
@@ -46,7 +64,10 @@ export async function POST(request: Request) {
     const order = await razorpay.orders.create({
       amount: selectedPlan.amount * 100,
       currency: "INR",
-      receipt: `AXENTRA_${crypto.randomUUID().replace(/-/g, "").slice(0, 20)}`,
+      receipt: `AXENTRA_${crypto
+        .randomUUID()
+        .replace(/-/g, "")
+        .slice(0, 20)}`,
       notes: {
         plan: selectedPlan.name,
         website: "Axentra Labs",
@@ -62,8 +83,9 @@ export async function POST(request: Request) {
         currency: order.currency,
         plan: selectedPlan.name,
       },
-      key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+      key: key_id,
     });
+
   } catch (error) {
     console.error("Razorpay order creation error:", error);
 

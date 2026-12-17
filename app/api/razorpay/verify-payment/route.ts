@@ -1,11 +1,9 @@
+
 import { NextResponse } from "next/server";
 import Razorpay from "razorpay";
 import crypto from "crypto";
 
-const razorpay = new Razorpay({
-  key_id: process.env.RAZORPAY_KEY_ID!,
-  key_secret: process.env.RAZORPAY_KEY_SECRET!,
-});
+export const runtime = "nodejs";
 
 const PLAN_PRICES: Record<string, number> = {
   "Landing Page": 599900,
@@ -14,10 +12,35 @@ const PLAN_PRICES: Record<string, number> = {
 
 export async function POST(request: Request) {
   try {
-    const { razorpay_order_id, razorpay_payment_id, razorpay_signature } =
-      await request.json();
+    // 1. Check environment variables
+    const key_id = process.env.RAZORPAY_KEY_ID;
+    const key_secret = process.env.RAZORPAY_KEY_SECRET;
 
-    // Validate request
+    if (!key_id || !key_secret) {
+      console.error("Razorpay environment variables are missing");
+
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Razorpay configuration missing",
+        },
+        { status: 500 },
+      );
+    }
+
+    // 2. Initialize Razorpay inside POST
+    const razorpay = new Razorpay({
+      key_id,
+      key_secret,
+    });
+
+    const {
+      razorpay_order_id,
+      razorpay_payment_id,
+      razorpay_signature,
+    } = await request.json();
+
+    // 3. Validate request
     if (
       typeof razorpay_order_id !== "string" ||
       typeof razorpay_payment_id !== "string" ||
@@ -35,21 +58,9 @@ export async function POST(request: Request) {
       );
     }
 
-    const secret = process.env.RAZORPAY_KEY_SECRET;
-
-    if (!secret) {
-      return NextResponse.json(
-        {
-          success: false,
-          message: "Razorpay configuration missing",
-        },
-        { status: 500 },
-      );
-    }
-
-    // 1. Verify payment signature
+    // 4. Verify payment signature
     const expectedSignature = crypto
-      .createHmac("sha256", secret)
+      .createHmac("sha256", key_secret)
       .update(`${razorpay_order_id}|${razorpay_payment_id}`)
       .digest("hex");
 
@@ -70,7 +81,7 @@ export async function POST(request: Request) {
       );
     }
 
-    // 2. Fetch actual order from Razorpay
+    // 5. Fetch actual order from Razorpay
     const order = await razorpay.orders.fetch(razorpay_order_id);
 
     if (order.status !== "paid") {
@@ -83,7 +94,7 @@ export async function POST(request: Request) {
       );
     }
 
-    // 3. Validate server-created order amount
+    // 6. Validate server-created order amount
     const planName = order.notes?.plan as string;
     const expectedAmount = PLAN_PRICES[planName];
 
@@ -101,8 +112,10 @@ export async function POST(request: Request) {
       );
     }
 
-    // 4. Fetch actual payment from Razorpay
-    const payment = await razorpay.payments.fetch(razorpay_payment_id);
+    // 7. Fetch actual payment from Razorpay
+    const payment = await razorpay.payments.fetch(
+      razorpay_payment_id,
+    );
 
     if (
       payment.order_id !== razorpay_order_id ||
@@ -119,7 +132,7 @@ export async function POST(request: Request) {
       );
     }
 
-    // 5. Verified payment
+    // 8. Payment verified successfully
     return NextResponse.json({
       success: true,
       message: "Payment verified successfully",
@@ -132,6 +145,7 @@ export async function POST(request: Request) {
         status: payment.status,
       },
     });
+
   } catch (error) {
     console.error("Razorpay verification error:", error);
 
