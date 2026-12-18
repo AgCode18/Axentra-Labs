@@ -92,7 +92,7 @@ const process = [
         description:
             "QA, analytics, deployment, performance tuning — plus 30 days of post-launch support.",
         duration: "Week 4",
-        detail: "Deployed to your domain · Handover call",
+        detail: "Deployed· Handover call",
     },
 ];
 
@@ -897,10 +897,10 @@ export default function WebDevelopmentPage() {
                                     "What if I don't like the design?",
                                     "You see a Figma preview in week 1 before any code is written. We don't start building until you're happy with the direction.",
                                 ],
-                                [
-                                    "Do you handle hosting and domains?",
-                                    "Yes. We deploy to Vercel (or your preferred host), connect your domain, set up SSL and analytics — all included in the build phase.",
-                                ],
+                                // [
+                                //     "Do you handle hosting and domains?",
+                                //     "Yes. We deploy to Vercel (or your preferred host), connect your domain, set up SSL and analytics — all included in the build phase.",
+                                // ],
                             ].map(([q, a], i) => (
                                 <button
                                     key={q}

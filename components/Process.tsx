@@ -60,7 +60,8 @@ const steps = [
       "We take the finished product from development to production, making sure everything works reliably across devices and environments before it reaches your users.",
     points: [
       "Production deployment",
-      "Domain & hosting setup",
+      // "Domain & hosting setup",
+      " ",
       "Performance optimization",
       "Cross-device testing",
       "Analytics & tracking setup",
