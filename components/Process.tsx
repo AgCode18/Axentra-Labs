@@ -61,7 +61,6 @@ const steps = [
     points: [
       "Production deployment",
       // "Domain & hosting setup",
-      " ",
       "Performance optimization",
       "Cross-device testing",
       "Analytics & tracking setup",
