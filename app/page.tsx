@@ -23,10 +23,10 @@ export default function Home() {
       {/*Navbar tag */}
       <Navbar onContactClick={() => setIsContactOpen(true)} />
       <Hero />
+      <FeaturedWork />
       <TechMarquee />
       <About />
-      <Services />
-      <FeaturedWork />
+      <Services />      
       <Process />
       <Testimonials />
       <Pricing />
