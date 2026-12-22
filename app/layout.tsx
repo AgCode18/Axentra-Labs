@@ -4,6 +4,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import GSAPAnimations from "@/components/GSAPAnimations";
 import CustomCursor from "@/components/CustomCursor";
 import WhatsAppButton from "../components/WhatsAppButton";
+import ProductLaunchPopup from "@/components/ProductLaunchPopup";
 
 export const metadata: Metadata = {
   title: "Axentra Labs",
@@ -24,6 +25,7 @@ export default function RootLayout({
         {/* <CustomCursor/> */}
         {children}
         <WhatsAppButton />
+        <ProductLaunchPopup />
       </body>
     </html>
   );
